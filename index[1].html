@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of Shrianandhi B, B.Sc. Data Science student.">
+  <title>Shrianandhi B | Data Science Portfolio</title>
+  <style>
+    :root {
+      --bg: #090909; --panel: #141414; --panel2: #1b1b1b;
+      --gold: #d8b45a; --gold-light: #f0d88c; --text: #f5f2e9;
+      --muted: #b7b1a4; --line: rgba(216,180,90,.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, 90%); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(9,9,9,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    nav { min-height: 72px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .logo { font-weight: 800; letter-spacing: 2px; color: var(--gold); font-size: 1.1rem; }
+    .nav-links { display: flex; gap: 25px; list-style: none; font-size: .9rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--gold-light); }
+    .menu-btn { display: none; background: none; color: var(--gold); border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px; cursor: pointer; }
+    .hero { min-height: 78vh; display: grid; align-items: center; padding: 85px 0 70px; position: relative; overflow: hidden; }
+    .hero:before { content: ""; position: absolute; width: 440px; height: 440px; border-radius: 50%; border: 1px solid rgba(216,180,90,.16); right: -120px; top: 35px; box-shadow: 0 0 0 45px rgba(216,180,90,.025), 0 0 0 90px rgba(216,180,90,.02); }
+    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: 3px; font-size: .78rem; font-weight: 700; margin-bottom: 18px; }
+    h1 { font-size: clamp(2.8rem, 7vw, 5.6rem); line-height: 1.05; letter-spacing: -2px; max-width: 780px; }
+    h1 span { color: var(--gold); }
+    .hero p { color: var(--muted); max-width: 620px; margin: 24px 0 30px; font-size: 1.08rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .btn { display: inline-block; padding: 12px 21px; border-radius: 5px; font-weight: 700; border: 1px solid var(--gold); transition: .2s; }
+    .btn.primary { background: var(--gold); color: #111; }
+    .btn:hover { transform: translateY(-2px); background: var(--gold-light); color: #111; }
+    section { padding: 78px 0; }
+    .section-kicker { color: var(--gold); text-transform: uppercase; letter-spacing: 2px; font-size: .75rem; font-weight: 700; }
+    h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin: 8px 0 28px; }
+    .about-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 35px; align-items: start; }
+    .about-copy { color: var(--muted); font-size: 1.02rem; }
+    .info-card, .skill-card, .project-card, .edu-card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+    .info-card p { color: var(--muted); margin: 8px 0; }
+    .info-card strong { color: var(--gold-light); }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .skill-card { text-align: center; color: var(--gold-light); font-weight: 700; padding: 22px 12px; }
+    .skill-card small { display: block; color: var(--muted); font-weight: 400; margin-top: 5px; }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .project-card h3 { color: var(--gold-light); margin-bottom: 8px; }
+    .project-card p { color: var(--muted); }
+    .project-card .tag { display: inline-block; margin-top: 15px; color: var(--gold); font-size: .8rem; border: 1px solid var(--line); padding: 4px 9px; border-radius: 20px; }
+    .edu-card p { color: var(--muted); }
+    .contact-box { background: linear-gradient(135deg, #19160e, #111); border: 1px solid var(--line); border-radius: 14px; padding: 34px; display: flex; justify-content: space-between; align-items: center; gap: 25px; }
+    .contact-box p { color: var(--muted); }
+    .email { color: var(--gold-light); overflow-wrap: anywhere; }
+    footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); text-align: center; font-size: .85rem; }
+    .gold-line { width: 60px; height: 3px; background: var(--gold); margin: -15px 0 25px; }
+    @media (max-width: 720px) {
+      .nav-links { display: none; position: absolute; top: 71px; left: 0; right: 0; background: #101010; padding: 20px 5%; flex-direction: column; border-bottom: 1px solid var(--line); }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: block; }
+      .about-grid, .projects-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-box { align-items: flex-start; flex-direction: column; }
+      .hero { min-height: 70vh; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a class="logo" href="#home">SB.</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li><li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div>
+        <div class="eyebrow">Welcome to my portfolio</div>
+        <h1>Hi, I'm <span>Shrianandhi B.</span></h1>
+        <p>B.Sc. Data Science student at PSGR Krishnammal College for Women, Coimbatore. I am building my skills in programming, spreadsheets and data analysis, and exploring how data can solve real-world problems.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore My Work</a>
+          <a class="btn" href="#contact">Get In Touch</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-kicker">A little about me</div><h2>About Me</h2><div class="gold-line"></div>
+        <div class="about-grid">
+          <p class="about-copy">I am a B.Sc. Data Science student with an interest in programming and data analysis. I enjoy learning technical concepts, practising with tools such as Excel and Python, and developing my problem-solving skills. This portfolio is a place to share my learning journey, projects and achievements as I grow in the field of data science.</p>
+          <div class="info-card">
+            <p><strong>Name:</strong> Shrianandhi B.</p>
+            <p><strong>Degree:</strong> B.Sc. Data Science</p>
+            <p><strong>College:</strong> PSGR Krishnammal College for Women, Coimbatore</p>
+            <p><strong>Focus:</strong> Programming & Data Analysis</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-kicker">What I'm learning</div><h2>My Skills</h2><div class="gold-line"></div>
+        <div class="skills-grid">
+          <div class="skill-card">Python<small>Programming</small></div>
+          <div class="skill-card">Excel<small>Spreadsheets</small></div>
+          <div class="skill-card">Data Analysis<small>Working with data</small></div>
+          <div class="skill-card">Java<small>Programming</small></div>
+          <div class="skill-card">C<small>Programming</small></div>
+          <div class="skill-card">C++<small>Programming</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-kicker">Things I've worked on</div><h2>Projects</h2><div class="gold-line"></div>
+        <div class="projects-grid">
+          <article class="project-card">
+            <h3>Project One – Add Your Project</h3>
+            <p>Replace this section with a short description of a project you have completed. Mention the problem, tools used and what you learned.</p>
+            <span class="tag">Add tools used</span>
+          </article>
+          <article class="project-card">
+            <h3>Project Two – Add Your Project</h3>
+            <p>Use this card to showcase another project, such as a Python program, Excel analysis or data visualization.</p>
+            <span class="tag">Add tools used</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-kicker">My academic background</div><h2>Education</h2><div class="gold-line"></div>
+        <div class="edu-card">
+          <h3 style="color:var(--gold-light)">B.Sc. Data Science</h3>
+          <p><strong>PSGR Krishnammal College for Women</strong> · Coimbatore</p>
+          <p>Add your study period, expected graduation year, relevant coursework or academic achievements here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-kicker">Let's connect</div><h2>Contact Me</h2><div class="gold-line"></div>
+        <div class="contact-box">
+          <div><h3>Have an opportunity or idea?</h3><p>Feel free to reach out by email.</p><p class="email">shrianandhi2007@gmail.com</p></div>
+          <a class="btn primary" href="mailto:shrianandhi2007@gmail.com">Send an Email</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container">© <span id="year"></span> Shrianandhi B. Built with HTML, CSS & JavaScript.</div></footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+  </script>
+</body>
+</html>
